@@ -1,0 +1,581 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+/* @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *)); */
+
+/* Hide scrollbar but allow scroll */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+/* --------------------------------------------------------------- */
+
+:root {
+  --background-gradient: linear-gradient(
+    108.05deg,
+    #ebdfbc 1.01%,
+    #bac9ec 100.4%
+  );
+  --text-color: #1e293b;
+  --button-bg-color: #3b82f6;
+}
+
+.dark {
+  /* Default dark variables if none set */
+  --background-gradient: linear-gradient(
+    108.05deg,
+    #1f1f1f 1.01%,
+    #2e1a47 100.4%
+  );
+  --text-color: #cbd5e1;
+  --button-bg-color: #7c3aed;
+}
+
+#root {
+  background: var(--background-gradient);
+  /* color: var(--text-color); */
+  height: 100vh;
+  font-family: Inter, sans-serif;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+/* button {
+  background-color: var(--button-bg-color);
+  color: var(--text-color);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+} */
+
+button:hover {
+  filter: brightness(0.9);
+}
+
+/* ---------------------------------------------------------------- */
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+/* Table Design */
+
+.ant-table-thead > tr > th {
+  background-color: #f9f9f9 !important;
+  color: #4d4d4d !important;
+  font-weight: bold;
+  text-align: center;
+  height: 1.5vw;
+  padding: 0.1vw;
+}
+
+.ant-table-wrapper
+  .ant-table-container
+  table
+  > thead
+  > tr:first-child
+  > *:first-child {
+  border-start-start-radius: 1vw;
+}
+
+:where(.css-dev-only-do-not-override-1mdupe8).ant-table-wrapper
+  .ant-table-t
+  > tr
+  > th,
+:where(.css-dev-only-do-not-override-1mdupe8).ant-table-wrapper
+  .ant-table-tbody
+  > tr
+  > td,
+:where(.css-dev-only-do-not-override-1mdupe8).ant-table-wrapper tfoot > tr > th,
+:where(.css-dev-only-do-not-override-1mdupe8).ant-table-wrapper
+  tfoot
+  > tr
+  > td {
+  padding: 0vw !important;
+}
+.ant-table-wrapper
+  .ant-table-container
+  table
+  > thead
+  > tr:first-child
+  > *:first-child {
+  border-start-start-radius: 1vw;
+  border-top-left-radius: 1vw;
+  border-bottom-left-radius: 1vw;
+}
+
+.ant-table-wrapper
+  .ant-table-container
+  table
+  > thead
+  > tr:first-child
+  > *:last-child {
+  border-start-end-radius: 1vw;
+  border-top-right-radius: 1vw;
+  border-bottom-right-radius: 1vw;
+}
+
+/* Add visible border & spacing to each row */
+.ant-table-tbody > tr {
+  padding: 0 !important;
+  background: rgba(255, 255, 255, 0.5) !important; /* Row background */
+  height: 2vw;
+  border: 1vw solid rgb(39, 38, 38) !important;
+}
+
+/* Ensure row remains aligned */
+.ant-table-tbody > tr > td:first-child {
+  border-top-left-radius: 3vw !important;
+  border-bottom-left-radius: 3vw !important;
+}
+
+.ant-table-tbody > tr > td:last-child {
+  border-top-right-radius: 3vw !important;
+  border-bottom-right-radius: 3vw !important;
+}
+
+.ant-table-wrapper table {
+  width: 100%;
+  text-align: start;
+  border-collapse: separate; /* Allows spacing to be applied */
+  border-spacing: 0 0.4vw; /* 0 for columns, 8px for row spacing */
+  background: #ff000000 !important;
+}
+
+:where(.css-dev-only-do-not-override-1mdupe8).ant-table-wrapper .ant-table {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  color: rgb(0, 0, 0);
+  font-size: 14px;
+  font-weight: normal;
+  line-height: 1.5714285714285714;
+  list-style: none;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  background: #ff000000 !important;
+  border-radius: 8px 8px 0 0;
+  scrollbar-color: rgba(0, 0, 0, 0.25) rgba(5, 5, 5, 0.06);
+}
+
+:where(.css-dev-only-do-not-override-1mdupe8).ant-table-wrapper .ant-table-cell,
+:where(.css-dev-only-do-not-override-1mdupe8).ant-table-wrapper
+  .ant-table-thead
+  > tr
+  > th {
+  position: relative;
+  padding: 0.3vw !important;
+  overflow-wrap: break-word;
+}
+
+/* ------------------------------------------------------------------------------------------------------ */
+
+/* Date Picker */
+
+:where(.css-dev-only-do-not-override-ut69n1).ant-picker-outlined {
+  background: #ffffff;
+  border-width: 1px;
+  border-style: solid;
+  border-color: #d9d9d9;
+  height: 2.25vw !important;
+  border-radius: 0.6vw;
+}
+
+:where(.css-dev-only-do-not-override-ut69n1).ant-picker
+  .ant-picker-input
+  > input {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  /* color: inherit; */
+  font-size: 14px;
+  line-height: 1.5714285714285714;
+  transition: all 0.2s;
+  flex: auto;
+  min-width: 1px;
+  height: auto;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  font-family: inherit;
+  font-size: 0.9vw !important;
+  color: #000000 !important;
+}
+/* ----------------------------------------------------------------------------------------------------- */
+
+/* status selection */
+
+:where(.css-dev-only-do-not-override-1mewakn).ant-select-single {
+  font-size: 1.1vw;
+  height: 2.25vw !important;
+}
+
+:where(.css-dev-only-do-not-override-1mewakn).ant-select-outlined:not(
+    .ant-select-customize-input
+  )
+  .ant-select-selector {
+  border: 1px solid #d9d9d9;
+  background: #ffffff;
+  height: 2.25vw !important;
+  border-radius: 0.6vw;
+}
+/* #root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+} */
+/* 
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+} */
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+/* .ant-spin-nested-loading {
+  position: relative;
+  height: 68vh !important;
+} */
+
+.ant-spin-nested-loading .ant-spin-container {
+  position: relative;
+  transition: opacity 0.3s;
+  height: fit-content !important;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.App {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #f4f4f4;
+}
+
+/* Hide the date display wrapper */
+.rdrDateDisplayWrapper {
+  display: none !important;
+}
+
+/* Hide the month and year pickers */
+.rdrMonthAndYearPickers {
+  display: none !important;
+}
+
+/* Hide the defined ranges wrapper (e.g., Last Week, Last Month) */
+.rdrDefinedRangesWrapper {
+  display: none !important;
+}
+
+.rdrCalendarWrapper {
+  width: 29vw !important;
+  height: 16.2vw !important;
+}
+
+.rdrMonthName {
+  text-align: center !important;
+  margin-top: -1vw !important;
+}
+
+.rdrCalendarWrapper {
+  color: #000000;
+  font-size: 0.7vw !important;
+}
+
+.rdrMonthAndYearWrapper {
+  align-items: center;
+  height: 1vw !important;
+  padding-top: 1vw !important;
+}
+
+/* Custom Footer buttons styling */
+.footer-buttons {
+  display: flex;
+  justify-content: flex-end;
+  border-bottom-right-radius: 1vw;
+  border-bottom-left-radius: 1vw;
+  gap: 0.5vw;
+  padding: 0.5vw;
+  background-color: #ffffff;
+  border-top: 0.1vw solid #ddd;
+}
+
+element.style {
+  color: rgb(204, 219, 238);
+}
+
+/* Hide default number input arrows for all browsers */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield; /* For Firefox */
+}
+
+.card {
+  background: white;
+  border-radius: 8px;
+  width: 17vw;
+  height: 8vw;
+  box-shadow: -4px 4px 6px #a2be9a80;
+}
+
+#country option {
+  padding: 0;
+  height: 1vw; /* Not guaranteed to work everywhere */
+}
+
+.custom-select .ant-select-selection-placeholder,
+.custom-select .ant-select-selection-item {
+  font-size: 0.84vw !important; /* or 2vw as per your design */
+  color: #666; /* optional */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.custom-range-picker .ant-picker-input > input {
+  font-size: 0.85vw !important;
+  text-align: center;
+}
+
+.custom-range-picker .ant-picker-input > input::placeholder {
+  font-size: 0.8vw !important;
+  color: #888;
+  text-align: center;
+}
+
+.force-pointer .ant-picker-input input {
+  cursor: pointer !important;
+}
+
+/* -----------------------------customized-table-css---------------------------------- */
+
+.custom-table .ant-table-tbody .ant-table-measure-row {
+  display: none !important;
+  visibility: hidden;
+  height: 0;
+}
+
+/* Table Header Styling */
+.custom-table .ant-table-thead > tr > th {
+  background-color: #eadfbc80 !important;
+  color: black !important;
+  text-align: center;
+  height: 6vh !important;
+}
+
+/* Ensure sorting icons are white and visible */
+.custom-table .ant-table-column-sorter {
+  color: white !important;
+  /* Makes sort icons white */
+  opacity: 1 !important;
+  /* Ensure icons are fully visible */
+  display: inline-flex !important;
+  /* Ensures it is displayed */
+  /* align-items: center; */
+  /* justify-content: center; */
+}
+
+/* Force sorting arrows to be visible */
+.custom-table .ant-table-column-sorter .anticon {
+  font-size: 0.7vw !important;
+  /* Adjust size */
+  color: white !important;
+  /* White color */
+}
+
+/* Ensure the sorting icons are aligned properly */
+
+/* Fix table header for better alignment */
+.custom-table .ant-table-thead th {
+  position: relative;
+  cursor: pointer;
+  text-align: center !important;
+  vertical-align: middle;
+}
+
+.custom-table
+  .ant-table-wrapper
+  .ant-table-container
+  table
+  > thead
+  > tr:first-child
+  > *:first-child {
+  border-start-start-radius: 0.6vw;
+}
+
+.custom-table
+  .ant-table-wrapper
+  .ant-table-container
+  table
+  > thead
+  > tr:first-child
+  > *:first-child {
+  border-start-start-radius: 0.5vw;
+  border-top-left-radius: 0.5vw;
+  border-bottom-left-radius: 0.5vw;
+}
+
+.custom-table
+  .ant-table-wrapper
+  .ant-table-container
+  table
+  > thead
+  > tr:first-child
+  > *:last-child {
+  border-start-end-radius: 0.5vw;
+  border-top-right-radius: 0.5vw;
+  border-bottom-right-radius: 0.5vw;
+}
+
+/* Add top and bottom borders to rows */
+.custom-table .ant-table-tbody > tr > td {
+  border-top: 2px solid #e6e6e9 !important;
+  /* Top border */
+  border-bottom: 2px solid #e6e6e9 !important;
+  /* Bottom border */
+}
+
+/* Apply left border to first column */
+.custom-table .ant-table-tbody > tr > td:first-child {
+  border-left: 2px solid #e6e6e9 !important;
+}
+
+/* Apply right border to last column */
+.custom-table .ant-table-tbody > tr > td:last-child {
+  border-right: 2px solid #e6e6e9 !important;
+}
+
+/* Row background */
+.custom-table .ant-table-tbody > tr {
+  background: #ffffff !important;
+}
+
+/* Ensure row remains aligned */
+.custom-table .ant-table-tbody > tr > td:first-child {
+  border-top-left-radius: 0.5vw !important;
+  border-bottom-left-radius: 0.5vw !important;
+}
+
+.custom-table .ant-table-tbody > tr > td:last-child {
+  border-top-right-radius: 0.5vw !important;
+  border-bottom-right-radius: 0.5vw !important;
+}
+
+.custom-table table {
+  width: 100%;
+  text-align: start;
+  /* height: 77.3vh !important; */
+  border-collapse: separate !important;
+  /* Force separation */
+  border-spacing: 0 0.5vw !important;
+  /* Space between rows */
+  background: #fff !important;
+}
+
+:where(.css-dev-only-do-not-override-yonbva).ant-table-wrapper
+  .ant-table-cell-fix-left,
+:where(.css-dev-only-do-not-override-yonbva).ant-table-wrapper
+  .ant-table-cell-fix-right {
+  position: sticky !important;
+  z-index: 2;
+  background: #f7f7f9 !important;
+}
+
+.custom-table .ant-table-cell,
+.custom-table .ant-table-thead > tr > th,
+.custom-table .ant-table-tbody > tr > th,
+.custom-table .ant-table-tbody > tr > td,
+.custom-table tfoot > tr > th,
+.custom-table tfoot > tr > td {
+  position: relative;
+  padding: 0.5vw 0.5vw !important;
+  overflow-wrap: break-word;
+}
+
+/* ------Table style end-------   */
+
+.customSales-table .ant-table-thead > tr > th {
+  background-color: #bac9ec4d !important; /* Change to your desired header background */
+}
+
+.slanted-header {
+  background-color: #bdcae9;
+  /* //clip-path: polygon(10px 0%, 100% 0%, 100% 100%, 0% 100%); */
+  padding: 0.5rem;
+  border: 1px solid white;
+  text-align: center;
+  vertical-align: middle;
+  height: 2vw;
+  transform: skew(-15deg);
+  color: #1f2937; /* Tailwind's text-gray-800 */
+  /* /font-weight: 500; */
+}
+
+/* Inner div to cancel the skew for text */
+.slanted-header > .inner-text {
+  transform: skew(15deg); /* un-skew the text */
+  display: block;
+}
